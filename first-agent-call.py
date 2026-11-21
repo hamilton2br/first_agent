@@ -1,0 +1,12 @@
+from openai import OpenAI
+
+OLLAMA_BASE_URL = "http://localhost:11434/v1"
+
+ollama = OpenAI(base_url=OLLAMA_BASE_URL, api_key="anything", timeout=3000.0)
+
+question = "Please propose a hard, challenging question to assess someone's IQ. Respond only with the question."
+messages = [{"role": "user", "content": question}]
+
+response = ollama.chat.completions.create(model="qwen3.5:4b", messages=messages)
+
+print(response.choices[0].message.content)
